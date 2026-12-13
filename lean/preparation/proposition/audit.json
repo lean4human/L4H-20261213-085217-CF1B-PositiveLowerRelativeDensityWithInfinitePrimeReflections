@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Deleting 0 preserves the reflection condition because of 0 < a. It also preserves the count because the counting interval starts at 1.",
+      "clause": "positive-set",
+      "conclusion": "One positive part must work both for all the chosen reflection parameters and for the eventual lower bound on its prime-relative count.",
+      "definitions": "The source uses an increasing enumeration of a set of positive integers. The Lean witness is a set of naturals, whose positive part supplies that enumeration.",
+      "dependencies": "The reflection guards and the lower endpoint of the counting interval jointly justify using Set ℕ to encode the positive-integer domain.",
+      "hypotheses": "The set ranges over arbitrary subsets. Membership conditions require neither primality of the elements of A nor a progression within A.",
+      "nonvacuity": "A finite positive part has bounded cardinality while the prime count tends to infinity. Thus the density conjunct forces the positive part to admit an infinite increasing enumeration.",
+      "quantifiers": "One existential witness is fixed before either the reflection or the density requirement is considered.",
+      "scope_and_credit": "Erdős and Graham ask for one such A on printed page 85. The frozen existential gives that same object to both conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A possible witness n = 0 at N = 0 is immaterial. Restricting to N ≥ 1 gives unbounded positive witnesses and also supplies a witness for N = 0.",
+      "clause": "infinitely-many-parameters",
+      "conclusion": "On the natural numbers, a set is infinite exactly when it is unbounded, so the threshold formula requires infinitely many distinct good parameters.",
+      "definitions": "A reflection parameter is good when the universal prime test holds on the positive elements of A strictly below it.",
+      "dependencies": "This is the elementary unbounded-set reading of frequently atTop in the fixed Formal Conjectures declaration and uses the finiteness of bounded sets of naturals.",
+      "hypotheses": "The proof obligation for each threshold is to find a parameter satisfying both the threshold and the full pointwise prime condition.",
+      "nonvacuity": "Every finite collection of good parameters is ruled out by choosing N greater than its largest element, even if some small parameters have empty tested segments.",
+      "quantifiers": "For each threshold N, a good n ≥ N may be chosen, with A already fixed outside both quantifiers.",
+      "scope_and_credit": "The phrase 'for infinitely many n' is in the second paragraph on printed page 85 and carries over to the lower-limit question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Values a = 0 and a ≥ n fall outside the tested interval. An included a = n − 1 would fail because its image is 1.",
+      "clause": "pointwise-primality",
+      "conclusion": "Every image of the tested initial segment is a prime natural number. The reflection is injective there, which gives the prime-count comparisons used in the discussion.",
+      "definitions": "Reflection at n sends an integer a to n − a. On a < n the natural subtraction in Lean agrees with positive integer subtraction.",
+      "dependencies": "The inequality a < n keeps natural subtraction from truncating. Nat.Prime then checks ordinary natural-number primality of the resulting difference.",
+      "hypotheses": "The antecedents require membership, strict positivity and strict inequality a < n. These specify the tested initial segment.",
+      "nonvacuity": "The density condition makes A infinite. For any positive a in A there are arbitrarily large good n > a, so that a is tested at infinitely many reflections.",
+      "quantifiers": "For each selected n, the prime test applies to every eligible a, all at that same n.",
+      "scope_and_credit": "These are the strict endpoint and simultaneous primality conditions stated just before Erdős and Graham’s lower-limit question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count includes x if x ≥ 1 and x lies in A. It excludes zero for every cutoff, and the interval is empty at x = 0.",
+      "clause": "set-count",
+      "conclusion": "The numerator is the count of positive members of A up to and including x. With an increasing enumeration, it counts precisely those indices with aᵢ ≤ x.",
+      "definitions": "Set.Icc 1 x is the closed natural interval from 1 to x. Set.ncard counts the members of its intersection with A, and the cast gives a real number.",
+      "dependencies": "The equivalence uses the finite-set cardinality behavior of Mathlib Set.ncard and the closed endpoints of Set.Icc.",
+      "hypotheses": "The interval is finite for each natural x, so its intersection with A is finite even when A is infinite.",
+      "nonvacuity": "Finiteness matters because Set.ncard takes the value zero on infinite sets. The intersection ensures its value here is an actual finite cardinality.",
+      "quantifiers": "At each cutoff, the count uses the same witness A and includes all of its eligible elements at once.",
+      "scope_and_credit": "This is the A(x) numerator of the 1980 question, written explicitly as an intersection count by Bloom’s catalogue and the fixed Lean reference.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x = 2, the denominator is 1. At any prime cutoff, the prime at the cutoff contributes to the count.",
+      "clause": "prime-count",
+      "conclusion": "The lower bound compares the size of A’s initial segment with the number of primes through that cutoff, giving density relative to primes.",
+      "definitions": "Nat.primeCounting x is the strict prime count at x + 1. It therefore counts precisely the primes p ≤ x and is cast into ℝ for scaling.",
+      "dependencies": "The supplied Mathlib Nat.count Prime definition and the successor shift document the inclusive counting convention used by the frozen target.",
+      "hypotheses": "On the displayed domain x ≥ 2, the prime 2 guarantees positivity of the denominator and allows division of the real inequality.",
+      "nonvacuity": "The prime count grows without bound by infinitude of primes, so an eventual positive multiple cannot be provided by a bounded numerator.",
+      "quantifiers": "Each natural cutoff x has its own prime count, evaluated at the same x as the set count.",
+      "scope_and_credit": "The denominator π(x) appears in both statements in the original paragraph. Its role in the imported question is the scale of the lower density.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At small Lean cutoffs with zero prime count the inequality is harmless. Passing to a tail starting at 2 yields the displayed domain for the ratio.",
+      "clause": "eventual-cutoffs",
+      "conclusion": "Eventual validity on natural cutoffs and on real cutoffs are equivalent, since integer cutoffs are real cutoffs and the counts are constant between consecutive integers.",
+      "definitions": "The tail of cutoffs is represented by the predicate X ≤ x. For a real x ≥ 2, both counting functions take the same values at ⌊x⌋.",
+      "dependencies": "This correspondence uses the inclusive interval counts and the absence of noninteger elements in either A or the primes.",
+      "hypotheses": "The estimate allows the cutoff X to be increased freely. Enlarging it to at least 2 guarantees positive prime count throughout the tail.",
+      "nonvacuity": "Each finite X admits all larger natural cutoffs, so the density requirement governs an infinite tail and includes gaps between good reflection parameters.",
+      "quantifiers": "A single threshold X is chosen after the constant c. The estimate then applies to every natural x ≥ X.",
+      "scope_and_credit": "The source’s x tending to infinity and the frozen bilingual definition of the ratio agree under this restriction to integer cutoffs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak comparison in Lean admits equality at some cutoffs. Strict positivity lies in c > 0. If L is positive, a strictly smaller c also handles unattained tail infima.",
+      "clause": "positive-lower-limit",
+      "conclusion": "If the lower limit L is positive, choose 0 < c < L and a tail on which r(x) ≥ c, then multiply by π(x). Conversely an eventual bound of the given form yields L ≥ c > 0 by division on x ≥ 2.",
+      "definitions": "For x ≥ 2 the real ratio r(x) = A(x)/π(x) is defined. Its lower limit is the supremum of its tail infima.",
+      "dependencies": "The nonnegative ratios and the subsequence bounded by 1 ensure a finite lower limit. The equivalence with the threshold form then uses only elementary facts about lower limits and π(x) > 0.",
+      "hypotheses": "Every term of r is nonnegative on that tail. At cutoff n − 1 along unbounded good n ≥ 3 the reflection injects the counted set into the primes through n − 1, which bounds those ratios by 1.",
+      "nonvacuity": "A(x) ≥ cπ(x) at every sufficiently large cutoff prohibits ratios approaching zero along any subsequence. Reflection alone permits sparse sets.",
+      "quantifiers": "One real c > 0 is chosen for the same A and is independent of both the cutoff x and the reflection parameter n.",
+      "scope_and_credit": "The positive lower limit is the exact clause asked on printed page 85. The preceding conditional upper-limit result supplies context for this clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aa899fbae41df2f0ed5c619fcc87cf0eb2da677a7e456656558ea3dfde48277a",
+  "repository": "lean4human/L4H-20261213-085217-CF1B-PositiveLowerRelativeDensityWithInfinitePrimeReflections",
+  "reviewer_operation": "site-review-R-24FzJozC5ekB9zRmRFPpfwz3EJRApjXkIALnFMQbY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原始提问。独立核读 1980 年专著扫描件第 9 节 Miscellaneous Problems、印刷页 85（PDF 第 81 页）的第二段。该段先记载在素数 k 元组猜想下，存在同一个递增集合 A，使 A(x)/π(x) 的上极限为 1，且有无穷多个 n 令每个满足 0<a<n 的 a∈A 的差 n−a 为素数。随即改问下极限严格为正时能否取得这一反射性质。E428 的题页采用此下极限提问。原书同页后续覆盖同余、固定 n 的递推及加法分解另有自己的对象与量词，附记也未给出本子问的答案。初次提出时间凭现有材料只可定位至所引 1980 年版本，故 origin.sourceYear 与两位书作者正确。管理详情的 open-question 登记、form 标签、双语题名、题面和定义与这一定位相符。 https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=81 https://www.erdosproblems.com/428\n\n近期进展。Erdős Problems 的 428 号条目在公开数据中将 informal_status 与 status 均标作 open，所存 last_update 为 2025-08-31。2026-12-13 读取公开题页时仍见同一题面、三个讨论帖、零证明声称和零证明阐释。formalized 字段自 2026-01-07 记录已有形式陈述，固定 Formal Conjectures 声明仍以 sorry 占位。Bloom 的 open-as-of 是目录状态的有日期记录。所核对的后续文献尚无针对完整下极限子问的无条件证明或否证。Formal Conjectures 条目提供定义和声明定位。 https://www.erdosproblems.com/428 https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/428.lean#L35-L47\n\n2026-07-03 的 Sawin 条件性否证可从反射窗口独立复核。若下极限 L>0，取 0<δ<c<L 且 δ<1。令 n 沿任意大的好反射参数趋于无穷，m=⌈n^δ⌉。对 a∈A∩[1,m]，不同 a 给出 [n−m,n−1] 中不同素数，故 A(m)≤π(n−1)−π(n−m−1)。长程素数定理给 π(m)∼m/(δ log n)。若对每个固定正幂长度有一致的短区间素数定理，取基点 t=n−m−1 和长度 m，窗口只含 (1+o(1))m/log n 个素数，而 A(m)≥cπ(m) 与 c>δ 矛盾。采用闭窗口的准确计数也消除了论坛写法的端点偏移。 https://www.erdosproblems.com/forum/thread/428#post-7321\n\nFan 同日得到无条件限制 L≤17/30。若 L>17/30，选 17/30<δ<min(L,0.99)，取 δ<c<L。对 t=n−m−1 和 m=⌈n^δ⌉，选固定 ε>0 使 17/30+ε<δ，便有 t^(17/30+ε)≤m≤t^0.99。Guth 与 Maynard 的 Corollary 1.3 可用于每个足够大的好 n，得到同一矛盾。该定理的 arXiv 第 2 版日期为 2026-04-07，链接锚点确指推论 1.3。其误差项相对 m/log t 趋于零。Fan 的 2026-07-02 帖另讨论依赖 Dickson 猜想的上极限构造，其归属与本下极限子问的部分结论均已区分。 https://www.erdosproblems.com/forum/thread/428#post-7323 https://arxiv.org/html/2405.20552v2#S1.Thmthrm3 https://arxiv.org/abs/2405.20552v2 https://www.erdosproblems.com/forum/thread/428#post-7317\n\n书目角色。管理详情所列原书引文的作者、1980 年份、丛书第 28 卷、章节与纸本及 PDF 页码吻合。随附的目录条目说明开放状态。Sawin 的结果依赖尚未给定的短区间假设，Fan 的无条件上界容许下极限仍然为正，Guth 与 Maynard 提供上界推导所用的短区间定理。这三条引文的现有普通文献角色与其范围相符。固定 Formal Conjectures 条目提供形式陈述，尚待证明。冻结 README 的归功把原书提问、Sawin 的条件性否证和 Fan 的上界及其定理来源分别署名。 https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=81 https://www.erdosproblems.com/428 https://www.erdosproblems.com/forum/thread/428#post-7321 https://www.erdosproblems.com/forum/thread/428#post-7323 https://arxiv.org/html/2405.20552v2#S1.Thmthrm3 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/428.lean#L35-L47\n\n冻结核验。管理详情与本地冻结 README 的中英文题名、题面、定义和来源一致。KaTeX 0.19.1 用指定 katex.js 严格解析 README 两种语言的题面和假设，每种语言各 6 个题面公式和 6 个定义公式，共 24 次，均生成 HTML 和 MathML。公式的严格反射边界、闭计数区间、下极限方向、分母和正性均对过冻结源码。Target.lean 的 SHA-256 与 revision 3 坐标相符。Formal Conjectures 固定声明的 Git blob 为 40878c7ef3e9bb949fb82516cd07decbc673f244。本次等价性结论来自源码和数学语义核对。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/428.lean#L35-L47",
+  "source_digest": "7fe510b0f9f9bc8a731bc10dfc29d570d70a088e78fce287cd37fde95a7fcef3",
+  "target_id": "proposition"
+}

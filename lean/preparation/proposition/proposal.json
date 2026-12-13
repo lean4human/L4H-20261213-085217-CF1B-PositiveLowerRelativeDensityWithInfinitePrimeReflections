@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a set $A$ of positive integers",
+      "id": "positive-set",
+      "lean_fragment": "∃ A : Set ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对无穷多个正整数 $n$",
+      "id": "infinitely-many-parameters",
+      "lean_fragment": "∀ N : ℕ, ∃ n : ℕ, N ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every $a\\in A$ with $0<a<n$ has $n-a$ prime",
+      "id": "pointwise-primality",
+      "lean_fragment": "∀ a : ℕ, a ∈ A → 0 < a → a < n → Nat.Prime (n - a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "记 $A(x)=|A\\cap[1,x]|$ 为 $A$ 中不超过 $x$ 的元素个数",
+      "id": "set-count",
+      "lean_fragment": "((A ∩ Set.Icc 1 x).ncard : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\pi(x)$ for the count of primes at most $x$.",
+      "id": "prime-count",
+      "lean_fragment": "(Nat.primeCounting x : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $x\\ge 2$",
+      "id": "eventual-cutoffs",
+      "lean_fragment": "∃ X : ℕ, ∀ x : ℕ, X ≤ x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "为素数，并且\n$$\\liminf_{x\\to\\infty}\\frac{A(x)}{\\pi(x)}>0.$$",
+      "id": "positive-lower-limit",
+      "lean_fragment": "∃ c : ℝ, 0 < c ∧\n    ∃ X : ℕ, ∀ x : ℕ, X ≤ x →\n      c * (Nat.primeCounting x : ℝ) ≤ ((A ∩ Set.Icc 1 x).ncard : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d720205d2fab4e875f0d53e2828ff0d253ee37f7",
+  "reading": {
+    "en": {
+      "contribution": "Following the Formal Conjectures statement, the Lean target encodes infinitely many good reflections by unbounded natural parameters. It expresses positive lower density by requiring the set count to be at least a fixed positive multiple of the prime count at every sufficiently large cutoff.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the lower-limit question in their 1980 monograph. Will Sawin gave a conditional negative argument in July 2026. Steve Fan combined it with the short-interval prime-count theorem of Larry Guth and James Maynard to obtain the unconditional upper bound of seventeen thirtieths.",
+      "motivation": "The prime count gives a natural scale for a set whose initial segments fit into the primes under arbitrarily large reflections. The question asks whether its count can retain a fixed positive fraction of that scale at every sufficiently large cutoff.",
+      "statement": "Does there exist a set $A$ of positive integers such that for infinitely many positive integers $n$, every $a\\in A$ with $0<a<n$ has $n-a$ prime, and\n$$\\liminf_{x\\to\\infty}\\frac{A(x)}{\\pi(x)}>0.$$",
+      "title": "Can a set with positive lower density relative to the primes be reflected into the primes infinitely often?"
+    },
+    "zh": {
+      "contribution": "Lean 目标沿用 Formal Conjectures 的集合与素数计数定义。它用反射参数无界表达无穷多次反射，并要求在所有充分大的截点处，集合计数至少达到素数计数的某个固定正实数倍，以表达正下极限。",
+      "credit": "Paul Erdős 与 Ronald L. Graham 在 1980 年的专著中提出下极限问题。Will Sawin 在 2026 年 7 月给出条件性否证。Steve Fan 将其论证与 Larry Guth、James Maynard 的短区间素数计数定理结合，得到三十分之十七这一无条件上界。",
+      "motivation": "一个集合的初段能在任意大的反射参数下映入素数集。原题问这个集合的计数在所有充分大的截点处，能否始终达到素数计数的某个固定正比例。",
+      "statement": "是否存在一个正整数集合 $A$，使得对无穷多个正整数 $n$，每个满足 $0<a<n$ 的 $a\\in A$ 都有 $n-a$ 为素数，并且\n$$\\liminf_{x\\to\\infty}\\frac{A(x)}{\\pi(x)}>0.$$",
+      "title": "相对于素数有正下密度的集合能否无穷多次反射到素数中？"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-085217-CF1B-PositiveLowerRelativeDensityWithInfinitePrimeReflections",
+  "review_scope": {
+    "boundary_cases": "Reflection excludes both 0 and n from the tested interval. The density count includes x and excludes 0. Raising X to at least 2 ensures π(x) ≥ 1. The natural subtraction is exact where the prime test is required.",
+    "correspondence": {
+      "conclusion": "The proposition asserts that a single A has both properties. Its negation says every A with arbitrarily large good reflections has lower ratio limit zero, since the ratios on x ≥ 2 are nonnegative.",
+      "correspondence": "The two frozen statements use the same strict input bounds and the same positive lower limit. A subset of ℕ can be restricted to its positive part without changing either conjunct. Unboundedness is infinitude in ℕ, and division by the positive prime count on a tail identifies the Lean inequality with the displayed density condition in both directions.",
+      "definitions": "A(x) is the number of positive elements of A through x. π(x) is the number of primes through x. Reflection uses the difference n − a on the positive initial segment strictly below n.",
+      "hypotheses": "The existential set must satisfy both an unbounded set of good reflection parameters and a positive lower bound on the relative count for all sufficiently large cutoffs. The proposition has no conjectural hypotheses.",
+      "reviewer": "site-review-R-24FzJozC5ekB9zRmRFPpfwz3EJRApjXkIALnFMQbY",
+      "scope": "The requested subquestion is the lower-limit existence question reproduced as E428. Page 85 places it immediately after the conditional upper-limit result. The other questions concerning translates, covering congruences and additive decompositions on that page have separate statements. https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=81 https://www.erdosproblems.com/428",
+      "source_statement": "The second paragraph of Section 9 on printed page 85 asks “Does this remain true if” the lower limit of A(x)/π(x) is positive. The antecedent is the existence of a single increasing positive-integer set whose reflected elements n − a with 0 < a < n are all primes for infinitely many n. https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=81"
+    },
+    "dependencies": "The comparison uses the ordinary finite cardinality of the intersection with Set.Icc 1 x, inclusive Nat.primeCounting, and elementary facts about unbounded subsets of ℕ and lower limits. The pinned upstream theorem offers an independent statement with liminf and has a proof placeholder. The prime k-tuple conjecture and short-interval estimates occur in the literature context. https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/428.lean#L35-L47",
+    "domains": "The set lies in the positive integers via the positive part of Set ℕ. Reflection parameters and tested members are natural numbers with positive witnesses arbitrarily far out. The threshold and cutoff are natural numbers, and the positive constant and count inequality are real. A real reading of the counting cutoff gives the same ratios at its integer floor.",
+    "nonvacuity": "Unbounded good parameters yield infinitely many nontrivial prime tests for each positive member of A. The growth of π makes a finite witness impossible. Arbitrarily large good n bound the ratios at n − 1 by 1, so the lower-limit correspondence concerns a finite limit inferior.",
+    "preparer": "site-publication-d720205d2fab4e875f0d53e2828ff0d253ee37f7",
+    "reviewer": "site-review-R-24FzJozC5ekB9zRmRFPpfwz3EJRApjXkIALnFMQbY",
+    "source_sha256": "7fe510b0f9f9bc8a731bc10dfc29d570d70a088e78fce287cd37fde95a7fcef3",
+    "target_digest": "104b0cfb28d6b66ae7b23ac8aecab27801889edff7c8d1f5af6550659fe658c3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Old and New Problems and Results in Combinatorial Number Theory, Section 9 (Miscellaneous Problems), printed p. 85, second paragraph, the question immediately following the conditional upper-limit result.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham reported a corresponding upper-limit result conditional on the prime tuple conjecture. Will Sawin gave a conditional negative answer to the lower-limit question using a conjectural prime number theorem in short intervals of every positive power length. Steve Fan derived an unconditional upper bound of seventeen thirtieths for the lower limit using the short-interval theorem of Larry Guth and James Maynard.",
+    "revision": "d720205d2fab4e875f0d53e2828ff0d253ee37f7",
+    "sha256": "7fe510b0f9f9bc8a731bc10dfc29d570d70a088e78fce287cd37fde95a7fcef3"
+  },
+  "source_digest": "7fe510b0f9f9bc8a731bc10dfc29d570d70a088e78fce287cd37fde95a7fcef3",
+  "sources": {
+    "README.md": {
+      "sha256": "7fe510b0f9f9bc8a731bc10dfc29d570d70a088e78fce287cd37fde95a7fcef3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ A : Set ℕ,\n  (∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧\n    ∀ a : ℕ, a ∈ A → 0 < a → a < n → Nat.Prime (n - a)) ∧\n  (∃ c : ℝ, 0 < c ∧\n    ∃ X : ℕ, ∀ x : ℕ, X ≤ x →\n      c * (Nat.primeCounting x : ℝ) ≤ ((A ∩ Set.Icc 1 x).ncard : ℝ))\n)\n",
+    "state": "preparing",
+    "target_digest": "104b0cfb28d6b66ae7b23ac8aecab27801889edff7c8d1f5af6550659fe658c3"
+  },
+  "target_id": "proposition"
+}
