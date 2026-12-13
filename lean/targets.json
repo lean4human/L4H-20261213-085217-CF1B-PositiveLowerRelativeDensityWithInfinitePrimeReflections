@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "104b0cfb28d6b66ae7b23ac8aecab27801889edff7c8d1f5af6550659fe658c3",
-      "source": {
-        "revision": "d720205d2fab4e875f0d53e2828ff0d253ee37f7",
-        "path": "README.md",
-        "sha256": "7fe510b0f9f9bc8a731bc10dfc29d570d70a088e78fce287cd37fde95a7fcef3",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Old and New Problems and Results in Combinatorial Number Theory, Section 9 (Miscellaneous Problems), printed p. 85, second paragraph, the question immediately following the conditional upper-limit result.",
-        "prior_credit": "Erdős and Graham reported a corresponding upper-limit result conditional on the prime tuple conjecture. Will Sawin gave a conditional negative answer to the lower-limit question using a conjectural prime number theorem in short intervals of every positive power length. Steve Fan derived an unconditional upper bound of seventeen thirtieths for the lower limit using the short-interval theorem of Larry Guth and James Maynard."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a set $A$ of positive integers such that for infinitely many positive integers $n$, every $a\\in A$ with $0<a<n$ has $n-a$ prime, and\n$$\\liminf_{x\\to\\infty}\\frac{A(x)}{\\pi(x)}>0.$$",
@@ -36,7 +23,44 @@
           "title": "相对于素数有正下密度的集合能否无穷多次反射到素数中？",
           "value": "这个命题要求同一个集合在所有充分大的截点上都至少保有素数计数的某个固定正比例，并且其初段能在任意大的反射参数下映入素数集。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Reflection excludes both 0 and n from the tested interval. The density count includes x and excludes 0. Raising X to at least 2 ensures π(x) ≥ 1. The natural subtraction is exact where the prime test is required.",
+        "correspondence": {
+          "conclusion": "The proposition asserts that a single A has both properties. Its negation says every A with arbitrarily large good reflections has lower ratio limit zero, since the ratios on x ≥ 2 are nonnegative.",
+          "correspondence": "The two frozen statements use the same strict input bounds and the same positive lower limit. A subset of ℕ can be restricted to its positive part without changing either conjunct. Unboundedness is infinitude in ℕ, and division by the positive prime count on a tail identifies the Lean inequality with the displayed density condition in both directions.",
+          "definitions": "A(x) is the number of positive elements of A through x. π(x) is the number of primes through x. Reflection uses the difference n − a on the positive initial segment strictly below n.",
+          "hypotheses": "The existential set must satisfy both an unbounded set of good reflection parameters and a positive lower bound on the relative count for all sufficiently large cutoffs. The proposition has no conjectural hypotheses.",
+          "reviewer": "site-review-R-24FzJozC5ekB9zRmRFPpfwz3EJRApjXkIALnFMQbY",
+          "scope": "The requested subquestion is the lower-limit existence question reproduced as E428. Page 85 places it immediately after the conditional upper-limit result. The other questions concerning translates, covering congruences and additive decompositions on that page have separate statements. https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=81 https://www.erdosproblems.com/428",
+          "source_statement": "The second paragraph of Section 9 on printed page 85 asks “Does this remain true if” the lower limit of A(x)/π(x) is positive. The antecedent is the existence of a single increasing positive-integer set whose reflected elements n − a with 0 < a < n are all primes for infinitely many n. https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=81"
+        },
+        "dependencies": "The comparison uses the ordinary finite cardinality of the intersection with Set.Icc 1 x, inclusive Nat.primeCounting, and elementary facts about unbounded subsets of ℕ and lower limits. The pinned upstream theorem offers an independent statement with liminf and has a proof placeholder. The prime k-tuple conjecture and short-interval estimates occur in the literature context. https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/428.lean#L35-L47",
+        "domains": "The set lies in the positive integers via the positive part of Set ℕ. Reflection parameters and tested members are natural numbers with positive witnesses arbitrarily far out. The threshold and cutoff are natural numbers, and the positive constant and count inequality are real. A real reading of the counting cutoff gives the same ratios at its integer floor.",
+        "evidence": {
+          "audit_sha256": "361fcf28663b0a9eae8d5c02d47e6f7855f0ac52cebb6fad21ed726f3ccfc101",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aa899fbae41df2f0ed5c619fcc87cf0eb2da677a7e456656558ea3dfde48277a"
+        },
+        "nonvacuity": "Unbounded good parameters yield infinitely many nontrivial prime tests for each positive member of A. The growth of π makes a finite witness impossible. Arbitrarily large good n bound the ratios at n − 1 by 1, so the lower-limit correspondence concerns a finite limit inferior.",
+        "preparer": "site-publication-d720205d2fab4e875f0d53e2828ff0d253ee37f7",
+        "reviewer": "site-review-R-24FzJozC5ekB9zRmRFPpfwz3EJRApjXkIALnFMQbY",
+        "source_sha256": "7fe510b0f9f9bc8a731bc10dfc29d570d70a088e78fce287cd37fde95a7fcef3",
+        "target_digest": "104b0cfb28d6b66ae7b23ac8aecab27801889edff7c8d1f5af6550659fe658c3"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Old and New Problems and Results in Combinatorial Number Theory, Section 9 (Miscellaneous Problems), printed p. 85, second paragraph, the question immediately following the conditional upper-limit result.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham reported a corresponding upper-limit result conditional on the prime tuple conjecture. Will Sawin gave a conditional negative answer to the lower-limit question using a conjectural prime number theorem in short intervals of every positive power length. Steve Fan derived an unconditional upper bound of seventeen thirtieths for the lower limit using the short-interval theorem of Larry Guth and James Maynard.",
+        "revision": "d720205d2fab4e875f0d53e2828ff0d253ee37f7",
+        "sha256": "7fe510b0f9f9bc8a731bc10dfc29d570d70a088e78fce287cd37fde95a7fcef3"
+      },
+      "state": "ready",
+      "target_digest": "104b0cfb28d6b66ae7b23ac8aecab27801889edff7c8d1f5af6550659fe658c3"
     }
   }
 }
